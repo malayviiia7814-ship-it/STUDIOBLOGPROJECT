@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Minimal Flex Site</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#9aa6b2;--txt:#e6eef6}
+    /* Base */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:var(--txt);background:linear-gradient(180deg,#07101a 0%, #071827 70%)}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1100px;margin:32px auto;padding:24px;display:flex;flex-direction:column;gap:28px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{opacity:.85;padding:8px;border-radius:8px;transition:all .22s ease}
+    nav a:hover{transform:translateY(-3px);opacity:1}
+
+    /* Hero */
+    .hero{display:flex;gap:28px;align-items:center;justify-content:space-between}
+    .hero-left{flex:1}
+    .eyebrow{color:var(--accent);font-weight:600;margin-bottom:8px}
+    h1{font-size:clamp(26px,4.2vw,40px);margin:0 0 12px}
+    p.lead{margin:0;color:var(--muted);line-height:1.6}
+    .cta{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:12px 18px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,.06);cursor:pointer;transition:transform .18s ease,box-shadow .18s}
+    .cta:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,.45)}
+
+    .hero-right{width:420px;max-width:42%;display:flex;flex-direction:column;gap:12px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);border-radius:12px;padding:16px;backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(2,6,23,.6);transition:transform .18s ease}
+    .card:hover{transform:translateY(-6px)}
+    .feature-row{display:flex;gap:12px;margin-top:8px}
+    .feature{flex:1;padding:12px;border-radius:10px;background:rgba(255,255,255,.02);text-align:center}
+    .feature strong{display:block;margin-bottom:6px}
+
+    /* Features */
+    .features{display:flex;gap:18px}
+    .features .col{flex:1;display:flex;flex-direction:column;gap:14px}
+    .media{display:flex;gap:12px;align-items:center}
+    .media div.icon{width:44px;height:44px;border-radius:8px;background:linear-gradient(180deg,#0b1220,#071527);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.03)}
+
+    /* Gallery */
+    .grid{display:flex;flex-wrap:wrap;gap:12px}
+    .tile{flex:1 1 calc(33.333% - 12px);min-width:160px;border-radius:10px;overflow:hidden;transition:transform .22s ease}
+    .tile img{width:100%;height:140px;object-fit:cover;display:block}
+    .tile:hover{transform:scale(1.04)}
+
+    /* Footer */
+    footer{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid rgba(255,255,255,.03);color:var(--muted);font-size:13px}
+
+    /* Responsiveness */
+    @media (max-width:880px){
+      .hero{flex-direction:column-reverse}
+      .hero-right{width:100%;max-width:100%}
+      .tile{flex:1 1 calc(50% - 12px)}
+      nav{display:none}
+    }
+    @media (max-width:420px){.tile{flex-basis:100%}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <div style="font-weight:700">Studio<span style="color:var(--accent)">.</span></div>
+          <div style="font-size:12px;color:var(--muted)">Clean UI, fast code</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-left">
+        <div class="eyebrow">Modern Web • Flex & Transitions</div>
+        <h1>Beautiful, minimal layouts that feel alive</h1>
+        <p class="lead">A concise example site focused on layout and motion. Uses CSS flexbox for structure and subtle transitions for a premium, responsive feel.</p>
+        <button class="cta">Get started →</button>
+      </div>
+
+      <aside class="hero-right">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <strong>Fast prototype</strong>
+              <div style="color:var(--muted);font-size:13px">Well-structured and easy to adapt.</div>
+            </div>
+            <div style="font-weight:700;color:var(--accent)">v1.0</div>
+          </div>
+
+          <div class="feature-row">
+            <div class="feature"><strong>Flex</strong><small style="color:var(--muted)">Layout</small></div>
+            <div class="feature"><strong>Transition</strong><small style="color:var(--muted)">Motion</small></div>
+          </div>
+        </div>
+
+        <div class="card media">
+          <div class="icon">★</div>
+          <div>
+            <div style="font-weight:700">Design system ready</div>
+            <div style="color:var(--muted);font-size:13px">Small CSS footprint. Reusable parts.</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="features" class="features">
+      <div class="col">
+        <div class="card">
+          <strong>Performance-first</strong>
+          <p style="color:var(--muted);margin:8px 0 0">Minimal DOM, CSS-only interactions — ideal for fast pages.</p>
+        </div>
+        <div class="card">
+          <strong>Accessible</strong>
+          <p style="color:var(--muted);margin:8px 0 0">Semantic HTML and clear focus states work across devices.</p>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card">
+          <strong>Responsive</strong>
+          <p style="color:var(--muted);margin:8px 0 0">Flexbox handles layout adjustments seamlessly.</p>
+        </div>
+        <div class="card">
+          <strong>Easy to customize</strong>
+          <p style="color:var(--muted);margin:8px 0 0">Few variables at top — change look quickly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div style="font-weight:700">Selected work</div>
+        <div style="color:var(--muted);font-size:13px">Hover tiles for motion</div>
+      </div>
+
+      <div class="grid">
+        <div class="tile card"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop" alt="sample"></div>
+        <div class="tile card"><img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=800&auto=format&fit=crop" alt="sample"></div>
+        <div class="tile card"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop" alt="sample"></div>
+        <div class="tile card"><img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=800&auto=format&fit=crop" alt="sample"></div>
+        <div class="tile card"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=800&auto=format&fit=crop" alt="sample"></div>
+        <div class="tile card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800&auto=format&fit=crop" alt="sample"></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+        <div>
+          <div style="font-weight:700">Want this as your starter?</div>
+          <div style="color:var(--muted);margin-top:6px">Copy the file and adapt. Small CSS — big impact.</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <a class="cta" href="#">Download</a>
+          <a class="cta" href="#contact" style="border:1px solid rgba(255,255,255,.04)">Let's talk</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© Studio. All rights reserved.</div>
+      <div>Built with flex • theme by you</div>
+    </footer>
+  </div>
+</body>
+</html>
